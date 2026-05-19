@@ -1,0 +1,175 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.p{font-family:'Cairo',sans-serif;width:100%;max-width:780px;margin:0 auto;background:#0f2d5a;border-radius:20px;overflow:hidden;direction:rtl;position:relative}
+.bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px}
+.glow1{position:absolute;top:-120px;right:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,79,0.13) 0%,transparent 65%)}
+.glow2{position:absolute;bottom:-80px;left:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(27,79,148,0.4) 0%,transparent 65%)}
+.glow3{position:absolute;top:200px;left:50%;width:400px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(27,79,148,0.25) 0%,transparent 70%);transform:translateX(-50%)}
+.c1{position:absolute;top:20px;left:20px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.04)}
+.c2{position:absolute;bottom:40px;right:30px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(242,107,79,0.06)}
+.body{position:relative;z-index:2;padding:44px 48px 0}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.logo-wrap{display:flex;flex-direction:column;gap:3px}
+.logo-name{font-size:40px;font-weight:900;color:#fff;line-height:1;letter-spacing:-1px}
+.logo-dot{display:inline-block;width:8px;height:8px;background:#F26B4F;border-radius:50%;margin-right:3px;vertical-align:middle;position:relative;top:-4px}
+.logo-sub{font-size:12px;color:rgba(255,255,255,0.4);font-weight:300;letter-spacing:0.5px}
+.hero-line{margin-bottom:24px}
+.hero-tag{display:inline-block;background:rgba(242,107,79,0.15);border:1px solid rgba(242,107,79,0.25);border-radius:20px;padding:4px 14px;font-size:11px;color:#F7B8A8;margin-bottom:12px}
+.hero-title{font-size:22px;font-weight:700;color:#fff;line-height:1.6;max-width:500px}
+.hero-title .hl{color:#F26B4F}
+.rule{width:100%;height:1px;background:rgba(255,255,255,0.07);margin-bottom:24px}
+.mockup-wrap{display:flex;justify-content:center;margin-bottom:28px;perspective:800px}
+.device{width:100%;max-width:580px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);border-radius:16px;overflow:hidden;transform:rotateX(4deg);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.device-bar{background:rgba(255,255,255,0.08);padding:8px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.d-dot{width:8px;height:8px;border-radius:50%}
+.d-red{background:#FF5F57}.d-yellow{background:#FFBD2E}.d-green{background:#28C840}
+.d-url{flex:1;margin:0 12px;background:rgba(255,255,255,0.06);border-radius:6px;padding:3px 10px;font-size:10px;color:rgba(255,255,255,0.35);text-align:center;direction:ltr}
+.device-body{display:grid;grid-template-columns:52px 1fr;min-height:200px}
+.sidebar{background:rgba(18,60,115,0.6);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:10px;border-left:1px solid rgba(255,255,255,0.06)}
+.sb-logo{font-size:11px;font-weight:900;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:1px;margin-bottom:6px}
+.sb-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.sb-icon.active{background:#F26B4F}
+.sb-icon svg{width:16px;height:16px}
+.main-content{padding:14px;background:rgba(255,255,255,0.02)}
+.mc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mc-title{font-size:12px;font-weight:700;color:#fff}
+.mc-badge{background:rgba(242,107,79,0.2);border-radius:6px;padding:2px 8px;font-size:10px;color:#F7B8A8}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.dash-card{border-radius:10px;padding:10px;position:relative;overflow:hidden}
+.dc-companies{background:rgba(27,79,148,0.5);border:1px solid rgba(74,143,212,0.3)}
+.dc-sponsors{background:rgba(242,107,79,0.18);border:1px solid rgba(242,107,79,0.3)}
+.dc-events{background:rgba(13,110,83,0.35);border:1px solid rgba(29,158,117,0.3)}
+.dc-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;margin-bottom:6px}
+.av-blue{background:#4A8FD4}.av-orange{background:#F26B4F}.av-green{background:#1D9E75}
+.dc-label{font-size:10px;font-weight:700;color:#fff}.dc-sub{font-size:9px;color:rgba(255,255,255,0.45);margin-top:2px}
+.dc-num{position:absolute;top:8px;left:8px;font-size:13px;font-weight:900;color:rgba(255,255,255,0.15)}
+.stats-row-dash{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sd-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:7px 8px;text-align:center}
+.sd-num{font-size:14px;font-weight:900;color:#fff;line-height:1}
+.sd-num span{color:#F26B4F}
+.sd-lbl{font-size:9px;color:rgba(255,255,255,0.4);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.section-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px}
+.sc-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-orange{background:#F26B4F}.dot-blue{background:#4A8FD4}
+.sc-title{font-size:13px;font-weight:700;color:#fff;letter-spacing:0.3px}
+.about-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.9}
+.service-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}
+.service-item:last-child{margin-bottom:0}
+.s-icon{width:28px;height:28px;border-radius:7px;background:rgba(27,79,148,0.4);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.s-icon svg{width:14px;height:14px}
+.s-title{font-size:12px;font-weight:700;color:rgba(255,255,255,0.9)}
+.s-desc{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-top:2px}
+.features-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.feat-chip{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:13px;display:flex;align-items:center;gap:10px}
+.feat-chip-icon{width:30px;height:30px;border-radius:8px;background:rgba(242,107,79,0.12);border:1px solid rgba(242,107,79,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-chip-icon svg{width:15px;height:15px}
+.feat-chip-text{font-size:11.5px;color:rgba(255,255,255,0.75);line-height:1.5;font-weight:600}
+.footer{background:rgba(0,0,0,0.2);border-top:1px solid rgba(255,255,255,0.06);padding:22px 48px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.qr-side{display:flex;align-items:center;gap:14px}
+.qr-frame{width:80px;height:80px;background:#fff;border-radius:10px;padding:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.qr-frame img{width:100%;height:100%;object-fit:contain;filter:invert(18%) sepia(60%) saturate(800%) hue-rotate(190deg) brightness(60%) contrast(120%)}
+.qr-main{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.qr-sub-en{font-size:10.5px;color:rgba(255,255,255,0.25);direction:ltr;text-align:right;margin-top:2px}
+.footer-right{text-align:left}
+.f-label{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.f-val{font-size:12px;color:rgba(255,255,255,0.5)}
+.accent-strip{height:3px;background:linear-gradient(90deg,#123C73 0%,#F26B4F 50%,#123C73 100%)}
+</style>
+
+<div class="p">
+  <div class="bg">
+    <div class="dots"></div><div class="glow1"></div><div class="glow2"></div><div class="glow3"></div><div class="c1"></div><div class="c2"></div>
+  </div>
+
+  <div class="body">
+    <div class="header">
+      <div class="logo-wrap">
+        <div class="logo-name"><span class="logo-dot"></span>وَصـل</div>
+        <div class="logo-sub">Wasl Platform · منصة شراكات الفعاليات</div>
+      </div>
+    </div>
+
+    <div class="hero-line">
+      <div class="hero-tag">نبذة عن المنصة</div>
+      <div class="hero-title">منصة إلكترونية تربط <span class="hl">الشركات</span> بالرعاة<br>وشركاء الفعاليات في مكان واحد</div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="mockup-wrap">
+      <div class="device">
+        <div class="device-bar">
+          <div class="d-dot d-red"></div><div class="d-dot d-yellow"></div><div class="d-dot d-green"></div>
+          <div class="d-url">waslcompany.github.io/ksa</div>
+        </div>
+        <div class="device-body">
+          <div class="sidebar">
+            <div class="sb-logo">وصل</div>
+            <div class="sb-icon active"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+            <div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+            <div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg></div>
+            <div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          </div>
+          <div class="main-content">
+            <div class="mc-header">
+              <div class="mc-title">لوحة التحكم</div>
+              <div class="mc-badge">مرحباً بك</div>
+            </div>
+            <div class="cards-grid">
+              <div class="dash-card dc-companies"><div class="dc-num">٣٠+</div><div class="dc-avatar av-blue">ش</div><div class="dc-label">الشركات</div><div class="dc-sub">شركة مسجّلة</div></div>
+              <div class="dash-card dc-sponsors"><div class="dc-num">٣٠+</div><div class="dc-avatar av-orange">ر</div><div class="dc-label">الرعاة</div><div class="dc-sub">راعٍ نشط</div></div>
+              <div class="dash-card dc-events"><div class="dc-num">٧٣+</div><div class="dc-avatar av-green">م</div><div class="dc-label">المؤثرون</div><div class="dc-sub">مؤثر مسجّل</div></div>
+            </div>
+            <div class="stats-row-dash">
+              <div class="sd-item"><div class="sd-num">١٠<span>+</span></div><div class="sd-lbl">شركة فعاليات</div></div>
+              <div class="sd-item"><div class="sd-num" style="color:#F26B4F">٢</div><div class="sd-lbl">لغات مدعومة</div></div>
+              <div class="sd-item"><div class="sd-num" style="color:#1D9E75">#١</div><div class="sd-lbl">منصة متخصصة</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="section-card">
+        <div class="sc-header"><div class="sc-dot dot-orange"></div><div class="sc-title">عن المنصة</div></div>
+        <p class="about-text">تجمع المنصة جميع أطراف الفعاليات في مكان واحد لتسهيل التعاون بين الشركات والرعاة ومقدمي الخدمات بشكل منظم وموثوق.</p>
+      </div>
+      <div class="section-card">
+        <div class="sc-header"><div class="sc-dot dot-blue"></div><div class="sc-title">الخدمات</div></div>
+        <div class="service-item"><div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="s-title">إدارة الفعاليات</div><div class="s-desc">استقبال وتنفيذ طلبات تنظيم الفعاليات</div></div></div>
+        <div class="service-item"><div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div><div class="s-title">المؤثرون</div><div class="s-desc">اختيار مؤثرين حسب مجال الفعالية</div></div></div>
+        <div class="service-item"><div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="s-title">الرعاة</div><div class="s-desc">ربط الشركات بالرعاة حسب الفئات</div></div></div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="feat-chip"><div class="feat-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F26B4F" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div class="feat-chip-text">تدعم العربية والإنجليزية</div></div>
+      <div class="feat-chip"><div class="feat-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F26B4F" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="feat-chip-text">تعمل على اللابتوب والآيباد</div></div>
+      <div class="feat-chip"><div class="feat-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F26B4F" stroke-width="1.8" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="feat-chip-text">واجهة سهلة وسريعة الاستخدام</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="qr-side">
+      <div class="qr-frame">
+        <img src="/mnt/user-data/uploads/IMG_6465.png" alt="QR Code Wasl" />
+      </div>
+      <div>
+        <div class="qr-main">امسح الباركود لمعرفة التفاصيل الكاملة</div>
+        <div class="qr-sub-en">Scan QR to explore Wasl</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="f-label">Platform</div>
+      <div class="f-val">waslcompany.github.io/ksa</div>
+    </div>
+  </div>
+
+  <div class="accent-strip"></div>
+</div>
